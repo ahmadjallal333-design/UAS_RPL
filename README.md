@@ -1,52 +1,38 @@
-# Sistem Informasi Reservasi Hotel (HotelKu)
+# Stayora — Sistem Reservasi Hotel
 
-Aplikasi administrasi reservasi hotel sederhana menggunakan PHP Native, MySQL, PDO, dan Bootstrap 5.
+Aplikasi proyek UAS reservasi hotel menggunakan PHP Native, MySQL, PDO, dan Bootstrap. Tampilan publik terinspirasi dari pola situs pencarian hotel: pencarian destinasi, rekomendasi hotel, foto hotel, dan login admin/pengguna terpisah. Foto merupakan gambar contoh dari Unsplash dan memerlukan koneksi internet.
 
 ## Fitur
 
-- Login admin dengan password hash.
-- Dashboard ringkasan kamar, reservasi aktif, dan pemasukan hari ini.
-- CRUD data kamar, tipe, tarif, kapasitas, dan status.
-- Membuat reservasi dengan validasi kapasitas, tanggal, dan bentrok kamar.
-- Mengelola status reservasi: pending, confirmed, checked-in, checked-out, cancelled.
-- Mencatat pembayaran tunai, transfer, atau kartu serta melihat sisa tagihan.
-- Perlindungan dasar CSRF dan prepared statements.
+- Beranda pencarian hotel responsif dengan kartu hotel dan foto contoh.
+- Login admin dan pengguna melalui form terpisah berdasarkan peran.
+- Dashboard operasional admin.
+- Manajemen kamar, reservasi, dan pembayaran.
+- Penyimpanan akun dengan password hash serta perlindungan CSRF dan prepared statements.
 
-## Kebutuhan
+## Menjalankan manual di XAMPP
 
-- PHP 8.1 atau lebih baru dengan ekstensi `pdo_mysql`.
-- MySQL 5.7+ atau MariaDB 10.3+.
-- Web server Apache/Nginx, atau PHP built-in server untuk pengembangan.
+1. Salin folder proyek ke `C:\xampp\htdocs\UAS_RPL`.
+2. Buka XAMPP Control Panel, jalankan **Apache** dan **MySQL**.
+3. Buka `http://localhost/UAS_RPL/setup.php` dan siapkan database/tabel.
+4. Buka `http://localhost/UAS_RPL/seed-demo-users.php`, lalu klik **Buat / reset akun demo** sekali. Script ini menyiapkan dua akun dengan password yang di-hash.
+5. Kunjungi `http://localhost/UAS_RPL/`.
+6. Pilih login Pengguna atau Portal Admin. Akun demo:
+   - Admin: `admin@test.com` / `admin123`
+   - Pengguna: `user@test.com` / `user123`
+7. Setelah setup lokal selesai, hapus atau batasi akses `setup.php` dan `seed-demo-users.php` jika aplikasi dipasang di server yang dapat diakses publik.
 
-## Menjalankan secara lokal
+Konfigurasi MySQL default ada di `config/database.php`: host `localhost`, database `hotel_reservation`, user `root`, password kosong (bawaan XAMPP). Sesuaikan bila konfigurasi XAMPP Anda berbeda.
 
-1. Salin/clone repository ke folder web server, misalnya `htdocs/UTS_RPL`.
-2. Atur kredensial MySQL pada `config/database.php` (default: `localhost`, database `hotel_reservation`, user `root`, password kosong).
-3. Pastikan MySQL berjalan. Buka `http://localhost/UTS_RPL/setup.php`.
-4. Buat akun admin pada formulir setup. Setup akan membuat database dan tabel.
-5. Masuk melalui `login.php`, lalu tambahkan kamar dan mulai membuat reservasi.
-6. Setelah setup berhasil, hapus `setup.php` dari server atau batasi aksesnya.
+## Struktur fitur
 
-Alternatif dengan PHP built-in server:
+- `index.php` — halaman beranda dan katalog contoh.
+- `login.php?role=admin` / `login.php?role=user` — login terpisah.
+- `dashboard.php` — ringkasan operasional admin.
+- `rooms.php` — data kamar.
+- `reservations.php` — reservasi dan pembayaran.
+- `config/database.php` — koneksi database.
+- `setup.php` — inisialisasi database dan tabel.
+- `seed-demo-users.php` — menyiapkan kredensial demo untuk XAMPP.
 
-```bash
-php -S localhost:8000
-```
-
-Lalu buka `http://localhost:8000/setup.php`.
-
-## Struktur folder
-
-```text
-config/       konfigurasi koneksi database
-includes/     bootstrap, helper, layout
-index.php     dashboard
-login.php     autentikasi
-rooms.php     manajemen kamar
-reservations.php reservasi dan pembayaran
-setup.php     membuat database, tabel, dan admin awal
-```
-
-## Catatan pengembangan
-
-Aplikasi ini merupakan fondasi tugas/proyek pembelajaran. Sebelum dipublikasikan, gunakan HTTPS, batasi atau hapus halaman setup, konfigurasi kredensial melalui environment variable, serta tambahkan validasi alur status/check-in sesuai kebijakan hotel.
+Ini proyek pembelajaran; pembayaran hanya pencatatan administrasi, bukan pemrosesan transaksi online sungguhan. Kredensial contoh hanya untuk penggunaan lokal/demo.
